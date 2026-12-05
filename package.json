@@ -1,0 +1,1 @@
+{"name":"bulchin-gym-life","version":"1.0.0","private":true,"scripts":{"start":"npx serve public","test":"node --check public/game.js"}}
