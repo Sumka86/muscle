@@ -104,3 +104,6 @@ nav{position:fixed;z-index:15;bottom:0;left:50%;transform:translateX(-50%);width
 @media(min-width:820px){#app{max-width:1440px;padding:calc(12px + var(--safe-top)) max(18px,var(--safe-right)) calc(var(--nav-h) + var(--safe-bottom) + 14px) max(18px,var(--safe-left));gap:10px 16px;grid-template-rows:auto auto}.topstats{margin:0}.topstats>div{padding:10px 12px}.topstats span,.topstats b{font-size:13px}#app[data-screen=body] #stage,#app[data-screen=training] #stage{height:clamp(330px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 145px),740px)}#app[data-screen=body] #content{align-self:start}.dashboard{padding:12px!important}.dashboard .primary{min-height:50px}.coach b{font-size:14px}.exerciseArt{height:112px}#app[data-screen=training] #content{align-self:center}.workoutPanel .primary{min-height:60px!important}nav{padding-left:max(18px,var(--safe-left));padding-right:max(18px,var(--safe-right))}}
 
 .coach .activeBoost{display:block;font-size:11px;color:#2453a0;margin:2px 0 0!important}
+
+/* v3.4: only actionable pending payment state, no permanent shop header. */
+.paymentPending{margin:0 0 8px;padding:8px;border:1px solid var(--line);border-radius:11px;background:#fff;display:grid;gap:6px}.paymentPending small{font-size:12px;line-height:1.4}.paymentPending .primary{min-height:44px;margin:0}
