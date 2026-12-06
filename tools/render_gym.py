@@ -5,8 +5,8 @@ from pathlib import Path
 O=[]
 def B(p,s,c,m=0):O.append([0,*p,*s,*c,m])
 def E(p,s,c,m=0):O.append([1,*p,*s,*c,m])
-steel=(.28,.33,.39); black=(.065,.08,.105); silver=(.62,.68,.75); light=(1,.72,.43); wall=(.37,.40,.46)
-B((0,-.10,-2),(9,.1,12),(.32,.35,.39),2); B((0,2.5,-6.2),(8,2.5,.12),wall);B((5.6,2.5,-2.5),(.12,2.5,5),(.27,.32,.40));B((0,4.9,-2),(8,.12,12),(.17,.20,.27))
+steel=(.28,.33,.39); black=(.065,.08,.105); silver=(.62,.68,.75); light=(1,.72,.43); wall=(.27,.33,.41)
+B((0,-.10,-2),(9,.1,12),(.17,.21,.27),2); B((0,2.5,-6.2),(8,2.5,.12),wall);B((5.6,2.5,-2.5),(.12,2.5,5),(.27,.32,.40));B((0,4.9,-2),(8,.12,12),(.17,.20,.27))
 for z in [-5.6,-3.2,-.8,1.6,4]:
  B((0,4.7,z),(6,.12,.12),(.13,.16,.22));B((0,4.48,z+.17),(2.65,.035,.045),light,3)
  B((3.9,4.48,z+.17),(.75,.026,.042),(.38,.68,1),3)
@@ -90,9 +90,9 @@ def shade(ox,oy,oz,dx,dy,dz,A):
  if m==5:return c*.68+np.array([.12,.16,.22])*max(0.,y/4)+math.exp(-((math.sin(x*2.7+y*.18))/.13)**2)*.12
  if m==2:
   if min(abs((x+.5)%1-.5),abs((z+.5)%1-.5))<.014:c*=.48
-  c*=.93+.06*math.sin(x*13+z*21)+.025*math.sin(x*111+z*79)
+  c*=.97+.022*math.sin(x*13+z*21)+.016*math.sin(x*111+z*79)
  out=c*(.45+.14*max(ny,0)+.07*max(-nx,0))
- for lx,ly,lz,cr,cg,cb,power in [(-4.9,3.8,1.6,1.,.83,.58,1.35),(0.,4.55,-.8,1.,.83,.67,.90),(3.8,3.6,-4.6,.50,.72,1.,.65)]:
+ for lx,ly,lz,cr,cg,cb,power in [(-4.9,3.8,1.6,1.,.88,.72,1.8),(0.,4.55,-.8,1.,.87,.72,1.15),(3.8,3.6,-4.6,.50,.72,1.,.65)]:
   a=lx-x;b=ly-y;d=lz-z;dist=math.sqrt(a*a+b*b+d*d);a/=dist;b/=dist;d/=dist;nd=max(0.,a*nx+b*ny+d*nz)
   if nd<.001:continue
   _,ii,_,_,_=hit(x+nx*.004,y+ny*.004,z+nz*.004,a,b,d,A,i,dist-.12);vis=.49 if ii>=0 else 1.
@@ -110,12 +110,12 @@ def render(w,h,A):
   for x in range(w):
    rgb=np.zeros(3)
    for a,b in [(0.25,.25),(.75,.75)]:
-    u=(x+a-w/2)/h*1.07;v=(h/2-y-b)/h*1.07;dx=u-.12;dy=-.095+v*.995;dz=-.995-v*.095;n=math.sqrt(dx*dx+dy*dy+dz*dz);rgb+=shade(1.1,2.03,6.2,dx/n,dy/n,dz/n,A)*.5
+    u=(x+a-w/2)/h*1.07;v=(h/2-y-b)/h*1.07;dx=u-.19;dy=-.07+v*.998;dz=-.998-v*.07;n=math.sqrt(dx*dx+dy*dy+dz*dz);rgb+=shade(.15,1.87,6.65,dx/n,dy/n,dz/n,A)*.5
    rgb*=1-.12*((x-w/2)/(w/2))**2-.08*((y-h/2)/(h/2))**2
    for k in range(3):out[y,x,k]=np.uint8(min(255,max(0,255*(max(0.,rgb[k])**.78))))
  return out
 if __name__=='__main__':
- im=Image.fromarray(render(840,840,A));
+ im=Image.fromarray(render(920,780,A));
  from PIL import ImageDraw,ImageFont,ImageFilter,ImageEnhance
  # subdued window light bloom and color grading
  arr=np.asarray(im).astype(float);bright=np.maximum(0,(arr.max(2)-190)/65)[...,None];mask=Image.fromarray(np.uint8(np.clip(arr*bright,0,255))).filter(ImageFilter.GaussianBlur(12));im=Image.blend(im,Image.fromarray(np.uint8(np.clip(arr+np.asarray(mask)*.23,0,255))),.68)
