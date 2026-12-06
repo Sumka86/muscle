@@ -1,6 +1,6 @@
 {
   "name": "bulchin-gym-life",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "test": "node --check public/game.js && node tests/logic.cjs",

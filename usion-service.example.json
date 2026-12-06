@@ -1,1 +1,10 @@
-{"name":"БУЛЧИН — GYM LIFE","description":"Дасгал хийж өөрийн 3D дүрийг хөгжүүлээрэй.","leaderboard":{"enabled":true,"order":"desc","mode":"rating","metric":"score","max_score":10000}}
+{
+  "name": "БУЛЧИН",
+  "description": "Дасгал хийж өөрийн дүрийг хөгжүүлээрэй.",
+  "leaderboard": {
+    "enabled": true,
+    "order": "desc",
+    "metric": "score",
+    "max_score": 10000
+  }
+}
