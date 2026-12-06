@@ -73,3 +73,14 @@ header{min-height:48px;padding-bottom:9px}header .brand{font-size:clamp(24px,4.8
 nav{border-radius:20px 20px 0 0;gap:6px}nav button{min-height:50px}nav svg{width:26px!important;height:26px!important}
 @media(min-width:820px){#app[data-screen=body] #content{align-self:center}.dashboard{padding:20px!important}.dashboard .primary{min-height:64px}.coach{padding:16px}#app[data-screen=body] #stage{height:clamp(420px,calc(100dvh - 222px),720px)}}
 @media(max-width:819px){#app[data-screen=body] #stage{height:clamp(265px,46dvh,480px)}.topstats>div{padding:9px 10px}.dashboard{padding:10px!important}.coach{padding:8px;margin-bottom:8px}.dashboard .primary{min-height:50px}.refill{min-height:40px}.stats{gap:7px}.stageTop #rotate{min-width:42px;min-height:42px}.stageBottom{padding-bottom:12px}}
+
+/* 3.1 — НОЁН ФИТ: approved app artwork and compact brand lockup. */
+header .brand{gap:10px;letter-spacing:0;align-items:center}
+header .brandmark{display:block;width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:12px;background:#075cf4;box-shadow:0 3px 12px #10275035}
+.brandcopy{min-width:0;display:flex;flex-direction:column;gap:4px}.brandname{white-space:nowrap;font-weight:950;line-height:1.02}.brandfit{color:#c45100}
+header .brand small{font-size:11px;line-height:1.25;letter-spacing:0;font-weight:700;margin:0;color:#52627a;text-transform:none}
+#app[data-screen=body] header .brandfit,#app[data-screen=training] header .brandfit{color:#ffcf46}
+#identity{margin:3px 0 0 58px;line-height:1.2}
+#app[data-screen=training] header .brandmark{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+#app[data-screen=training] header .brand small{display:none}
+@media(max-width:350px){header .brand{font-size:22px;gap:8px}header .brandmark{width:42px;height:42px;flex-basis:42px}header .brand small{font-size:10px}#identity{margin-left:50px}}
