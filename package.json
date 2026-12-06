@@ -1,6 +1,6 @@
 {
   "name": "noen-fit",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "scripts": {
     "test": "node --check public/game.js && node --check api/payment.js && node tests/logic.cjs && node tests/payment.cjs",
